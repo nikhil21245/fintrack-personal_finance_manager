@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true          # auto-discover services from Eureka
+          lower-case-service-id: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+# Auth Service URL for token validation
+auth:
+  service:
+    url: http://localhost:8081
+
+# Public endpoints — no JWT needed
+public:
+  endpoints:
+    /auth/register,/auth/login,/auth/refresh-token,/auth/validate-token
